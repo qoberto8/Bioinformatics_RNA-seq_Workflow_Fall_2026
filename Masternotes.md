@@ -244,7 +244,7 @@ d. Quality control and PCA:<br>
  
 * Counts were variance-stabilized with varianceStabilizingTransformation(blind = TRUE) before PCA. Raw counts cannot be used because their variance scales with expression level, which would allow a small number of highly expressed genes to dominate the plot.<br>
 * PCA was computed on the 500 most variable genes (plotPCA default, ntop = 500):<br>
-[PCA plot of Thi+ and Thi- samples](Images/DESeq2/TH-vTH+_pcaplot.png)<br>
+![PCA plot of Thi+ and Thi- samples](Images/DESeq2/TH-vTH+_pcaplot.png)<br>
 * PC1 accounts for 88% of total variance and PC2 accounts for 9%.<br>
 * Treatment separates cleanly along PC2: all three Thi+ replicates fall above zero and all three Thi- replicates fall below zero, with no overlap between groups.<br>
 * PC1, the dominant axis, does not correspond to treatment. One Thi+ and one Thi- sample sit at the far left of the axis while the remaining four cluster at the right, a pattern consistent with a difference in replicates rather than with the thiamine condition.<br>
