@@ -172,7 +172,7 @@ _
 
 5. Sorted BAM files were used to generate per-gene read counts using htseq-count (HTSeq) run from a conda environment. Counts were made against the C. albicans annotation file GCF_000182965.3_ASM18296v3_genomic.gtf from NCBI (same assembly used for the bowtie2 index in step 3).
 
-  a. Scripts used to generate count files:
+  a. Scripts used to generate count files:<br>
 [WTC1 htseq-count Script](Scripts/htseq/WTC1_htseq-count.sbatch)<br>
 [WTC2 htseq-count Script](Scripts/htseq/WTC1_htseq-count.sbatch)<br>
  <br>
