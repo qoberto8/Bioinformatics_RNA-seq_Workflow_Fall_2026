@@ -245,7 +245,7 @@ d. Quality control and PCA:<br>
 * Counts were variance-stabilized with varianceStabilizingTransformation(blind = TRUE) before PCA. Raw counts cannot be used because their variance scales with expression level, which would allow a small number of highly expressed genes to dominate the plot.<br>
 * PCA was computed on the 500 most variable genes (plotPCA default, ntop = 500).<br>
  
-[PCA plot of Thi+ and Thi- samples](Images/TH-vTH+_pcaplot.png)<br>
+[PCA plot of Thi+ and Thi- samples](Images/DESeq2/TH-vTH+_pcaplot.png)<br>
  
 * PC1 accounts for 88% of total variance and PC2 accounts for 9%.<br>
 * Treatment separates cleanly along PC2: all three Thi+ replicates fall above zero and all three Thi- replicates fall below zero, with no overlap between groups.<br>
@@ -256,12 +256,12 @@ f. Differential expression testing:<br>
  
 * DESeq() was run on the filtered dataset.<br>
 * Log2fold changes were shrunk with lfcShrink(type = "apeglm") on the coefficient condition_NTH_vs_TH_. Shrinkage pulls the fold-change estimates of low-count, high-variance genes toward zero, which improves ranking and visualization without changing the p-values.<br>
-* Full results for all 6,070 genes, ordered by adjusted p-value: [All Genes](Files/DESeq2/calb_TH-_v_TH+_allgenes.csv)<br>
+* Full results for all 6,070 genes, ordered by adjusted p-value: [All Genes (Excel Format)](Files/DESeq2/calb_TH-_v_TH+_allgenes.xls)<br>
  <br>
 
   g. Volcano plot:<br>
  
-![Volcano plot, Thi- vs Thi+](Images/volcano_TH-vTH+.png)<br>
+![Volcano plot, Thi- vs Thi+](Images/DESeq2/volcano_TH-vTH+.png)<br>
  
 * Thresholds: padj < 0.05 and |log2FoldChange| > 1 (at least a two-fold change).<br>
 * Each point is one gene. The x-axis is log2 fold change (effect size and direction) and the y-axis is -log10(padj), so more significant genes appear higher on the plot.<br>
