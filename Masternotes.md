@@ -243,7 +243,8 @@ c. Import and pre-processing:<br>
 d. Quality control and PCA:<br>
  
 * Counts were variance-stabilized with varianceStabilizingTransformation(blind = TRUE) before PCA. Raw counts cannot be used because their variance scales with expression level, which would allow a small number of highly expressed genes to dominate the plot.<br>
-* PCA was computed on the 500 most variable genes (plotPCA default, ntop = 500):[PCA plot of Thi+ and Thi- samples](Images/DESeq2/TH-vTH+_pcaplot.png)<br>
+* PCA was computed on the 500 most variable genes (plotPCA default, ntop = 500):<br>
+[PCA plot of Thi+ and Thi- samples](Images/DESeq2/TH-vTH+_pcaplot.png)<br>
 * PC1 accounts for 88% of total variance and PC2 accounts for 9%.<br>
 * Treatment separates cleanly along PC2: all three Thi+ replicates fall above zero and all three Thi- replicates fall below zero, with no overlap between groups.<br>
 * PC1, the dominant axis, does not correspond to treatment. One Thi+ and one Thi- sample sit at the far left of the axis while the remaining four cluster at the right, a pattern consistent with a difference in replicates rather than with the thiamine condition.<br>
@@ -253,11 +254,12 @@ f. Differential expression testing:<br>
  
 * DESeq() was run on the filtered dataset.<br>
 * Log2fold changes were shrunk with lfcShrink(type = "apeglm") on the coefficient condition_NTH_vs_TH_. Shrinkage pulls the fold-change estimates of low-count, high-variance genes toward zero, which improves ranking and visualization without changing the p-values.<br>
-* Full results for all 6,070 genes, ordered by adjusted p-value: [All Genes (Excel Format)](Files/DESeq2/calb_TH-_v_TH+_allgenes.xls)<br>
+* Full results for all 6,070 genes, ordered by adjusted p-value:<br>
+[All Genes (Excel Format)](Files/DESeq2/calb_TH-_v_TH+_allgenes.xls)<br>
  <br>
 
   g. Volcano plot:<br>
- 
+
 ![Volcano plot, Thi- vs Thi+](Images/DESeq2/volcano_TH-vTH+.png)<br>
  
 * Thresholds: padj < 0.05 and |log2FoldChange| > 1 (at least a two-fold change).<br>
@@ -270,7 +272,8 @@ h. Significant differentially expressed genes:<br>
  
 * Filtering the shrunken results for padj < 0.05 and |log2FoldChange| > 1 returned 13 genes out of 6,070 tested.<br>
 * Gene names were retrieved with mygene::queryMany() against NCBI species taxid: 237561 (C. albicans SC5314), with duplicate rows removed.<br>
-* Table including annotations for the 13 differentially expressed genes: [Significant DEGs with Annotations (Excel Format)](Files/DESeq2/DE_gene_annotation_info.xls)
+* Table including annotations for the 13 differentially expressed genes:<br>
+[Significant DEGs with Annotations (Excel Format)](Files/DESeq2/DE_gene_annotation_info.xls)
 
 
 
