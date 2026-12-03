@@ -37,7 +37,7 @@ library(ggrepel)
 
 ########################## Input HTSeq data files ###########################
 #Choose directory with htseq-count data
-directory<-("/Users/paa9/Desktop/htseq_counts/")
+directory<-("/path/to/htseq_counts/")
 #Create the sample table (this could alternatively be made externally and read in)
 sampleFiles <- list.files(directory)
 head(sampleFiles)
@@ -100,7 +100,7 @@ pca_plot <- ggplot(PCA_data, aes(x = PC1, y = PC2, color = condition, position_n
 # geom_text_repel()
 # By default plotPCA() uses the top 500 most variable genes. 
 # You can change this by adding the ntop= argument and specifying how many of the genes you want the function to consider.
-setwd("/Users/paa9/Desktop/DESeq2_analysis/")
+setwd("/path/to/DESeq2_analysis/")
 ggsave("TH-vTH+_pcaplot.png",plot=pca_plot,dpi=600,units='in',width=6,height=5)
 pca_plot
 
@@ -122,7 +122,7 @@ head(resOrdered)
 View(resOrdered)
 
 # Write out a table of all genes
-setwd("/Users/paa9/Desktop/DESeq2_analysis/")
+setwd("/path/to/DESeq2_analysis/")
 write.csv(resOrdered, 
           file="./calb_TH-_v_TH+_allgenes.csv", row.names = T)
 
@@ -169,7 +169,7 @@ length(unique(sig_res.gene$gene))
 length(sig_res.gene$gene)
 
 # Write out a table of these significant differentially expressed genes
-setwd("/Users/paa9/Desktop/DESeq2_analysis/")
+setwd("/path/to/DESeq2_analysis/")
 write.csv(sig_res.gene, 
           file="./signif_TH-vTH+_wnames.csv", row.names = F)
 
