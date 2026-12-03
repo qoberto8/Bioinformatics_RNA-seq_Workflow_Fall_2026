@@ -273,8 +273,6 @@ h. Significant differentially expressed genes:<br>
 * Filtering the shrunken results for padj < 0.05 and |log2FoldChange| > 1 returned 13 genes out of 6,070 tested.<br>
 * Gene names were retrieved with mygene::queryMany() against NCBI species taxid: 237561 (C. albicans SC5314), with duplicate rows removed.<br>
 * Table including annotations for the 13 differentially expressed genes:<br>
-[Significant DEGs with Annotations (Excel Format)](Files/DESeq2/DE_gene_annotation_info.xls)
+[Significant DEGs with Annotations (Excel Format)](Files/DESeq2/DE_gene_annotation_info.xls)<br>
 
 
-
- 
