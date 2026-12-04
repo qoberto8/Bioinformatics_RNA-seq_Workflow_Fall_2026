@@ -69,7 +69,6 @@ After TRAILING:<br>
 * SLIDINGWINDOW:4:15 - Scans along the read with a sliding window, cutting the read once the average quality within the window falls below a threshold; 4 is the window size in bases and 15 is the quality threshold.<br>
 * MINLEN:75 - Discards a read entirely if it is shorter than 75 bases after all other trimming steps have been applied.<br>
 * ORDER OF COMMANDS MATTERS! Trimmomatic applies steps in the order given. MINLEN should come last, so that length filtering is applied to the final trimmed read.<br>
- <br>
  _
  <br>
  <br>
@@ -90,7 +89,6 @@ After TRAILING:<br>
 - [WTC1_2 Trimmed FastQC Report](Files/Trimmed_FastQC/WTC1_2_paired_FastQC_Report.pdf)<br>
 - [WTC2_1 Trimmed FastQC Report](Files/Trimmed_FastQC/WTC2_1_paired_FastQC_Report.pdf)<br>
 - [WTC2_2 Trimmed FastQC Report](Files/Trimmed_FastQC/WTC2_2_paired_FastQC_Report.pdf)<br>
- <br>
 _
  <br>
  <br>
@@ -122,7 +120,6 @@ qo8@m12-base1-4 $ bowtie2-build GCF_000182965.3_ASM18296v3_genomic.fna C_alb
   
 - WTC1.sam<br>
 - WTC2.sam<br>
- <br>
 _
  <br>
  <br>
@@ -165,7 +162,6 @@ WTC2.srt.bam<br>
 - qo8@m12-base1-4 $ samtools index WTC2.srt.bam<br>
 <br>
 * This SAM to BAM conversion can also be included in and written into the scripts used to generate the SAM files without going through the intermediate UNIX commands described in this step of the workflow.
- <br>
 _
  <br>
  <br>
@@ -211,8 +207,6 @@ WTC2_htseq-count<br>
  <br>
 
 e. Output format: each file is a two-column table of gene ID and read-pair count, followed by the five special counters listed above. These count tables are the input for differential expression analysis between the Thi+ (WTC1) and Thi- (WTC2) conditions.<br>
-
- <br>
  _
   <br>
   <br>
@@ -283,7 +277,6 @@ h. Significant differentially expressed genes and local interpretation:<br>
 * Two genes have uncharacterized proteins have hypothesized transmembrane transport and amino acid transmembrane transport activity.<br>
 * Another uncharacterized gene encodes a putative spermidine transporter<br>
 * ERG20 is involved in the process of ergosterol biosynthesis.<br>
-<br>
  _
   <br>
   <br>
@@ -297,8 +290,6 @@ h. Significant differentially expressed genes and local interpretation:<br>
    In the absence of thiamine, C. albicans upregulates the complete annotated thiamine biosynthetic pathway, covering both the pyrimidine moiety (THI13, THI20) and the thiazole moiety (THI4, THI6). The response also extends to vitamin B6 biosynthesis (SNZ1, SNO1) and transport (FCY24, a thiamine-regulated high-affinity carrier for pyridoxine, pyridoxal and pyridoxamine). This is not incidental co-regulation as in fungi, unlike bacteria, the thiamine pyrimidine (HMP-P) is synthesized from pyridoxal 5′-phosphate and an active-site histidine by the THI5-family enzyme (Lai et al. 2012), of which THI13 is the C. albicans representative. Pyridoxal 5′-phosphate is therefore a direct substrate for thiamine biosynthesis in this organism. Thiamine pyrimidine synthesis thus consumes pyridoxal 5′-phosphate, which accounts for the coordinate induction observed. The cell simultaneously increases HMP-P synthase expression, pyridoxal 5′-phosphate production, and B6 uptake from the environment to supply this step in thiamine biosynthesis. Additionally, SNZ1 and SNO1 family genes are known to be co-regulated with the thiamine regulon in yeast and fungi so their induction likely reflects shared transcriptional control alongside metabolic requirement (Rodríguez-Navarro et al. 2002).
    Two of the genes encoding uncharacterized proteins (CAALFM_C302870CA and CAALFM_CR09350CA) are also located immediately adjacent to/have systematic names consecutive with CAALFM_C302860WA/THI6 and CAALFM_CR09360WA/FCY24 respectively, which may indicate shared regulatory control. Lastly, two genes which have uncharacterized proteins have hypothesized transmembrane transport and amino acid transmembrane transport activity. Another uncharacterized gene encodes a putative spermidine transporter which have demonstrated promiscuity and an ability to transport thiamine in other Candida species (Donovan et al. 2018). These could be essential in the transport of further necessary compounds for thiamine biosynthesis into the cell.
    The narrowness of this response supports its interpretation as a targeted metabolic adjustment: only 13 of 6,070 tested genes (0.21%) passed both significance thresholds, and no genes were significantly downregulated. A general stress response would be expected to produce repression of growth-associated genes alongside induction of stress genes, and that pattern is absent here. <br>
-
-<br>
  _
   <br>
   <br>
