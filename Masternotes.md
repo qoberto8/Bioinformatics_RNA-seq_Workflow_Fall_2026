@@ -288,5 +288,5 @@ h. Significant differentially expressed genes:<br>
 
 7. Gene Ontology...
 
-Gene Ontology Results via https://pantherdb.org/ (ID list, Candida albicans, Statistical overrepresentation test, GO biological process complete):<br>
+Gene Ontology Results via https://pantherdb.org/ (ID list, Candida albicans, statistical overrepresentation test, GO biological process complete):<br>
 [PantherDB Analysis Results (PDF Format)](Images/Gene_Ontology/PantherGO-RNAseq.pdf)
