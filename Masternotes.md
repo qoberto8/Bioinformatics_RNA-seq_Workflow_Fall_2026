@@ -288,4 +288,4 @@ h. Significant differentially expressed genes:<br>
 
 7. Gene Ontology and
 
-![PantherGO Analysis Results](Images/Gene_Ontology/PantherGO-RNAseq)
+![PantherGO Analysis Results](Images/Gene_Ontology/PantherGO-RNAseq.pdf)
