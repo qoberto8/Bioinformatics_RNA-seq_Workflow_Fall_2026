@@ -252,7 +252,7 @@ d. Quality control and PCA:<br>
 
 f. Differential expression testing:<br>
  
-* DESeq() was run on the filtered dataset.<br>
+* DESeq2 was run on the filtered dataset.<br>
 * Log2fold changes were shrunk with lfcShrink(type = "apeglm") on the coefficient condition_NTH_vs_TH_. Shrinkage pulls the fold-change estimates of low-count, high-variance genes toward zero, which improves ranking and visualization without changing the p-values.<br>
 * Full results for all 6,070 genes, ordered by adjusted p-value:<br>
 [All Genes (Excel Format for Download)](Files/DESeq2/calb_TH-_v_TH+_allgenes.xls)<br>
@@ -268,25 +268,38 @@ f. Differential expression testing:<br>
 * The plot is strongly asymmetric. All genes passing both thresholds are upregulated in Thi-, with no significantly downregulated genes, so the response to thiamine depletion under these conditions is almost entirely induction rather than repression.<br>
  <br>
 
-h. Significant differentially expressed genes:<br>
+h. Significant differentially expressed genes and local interpretation:<br>
  
 * Filtering the shrunken results for padj < 0.05 and |log2FoldChange| > 1 returned 13 genes out of 6,070 tested.<br>
 * Gene names were retrieved with mygene::queryMany() against NCBI species taxid: 237561 (C. albicans SC5314), with duplicate rows removed.<br>
 * Table including annotations for the 13 differentially expressed genes:<br>
 [Significant DEGs with Annotations (Excel Format for Download)](Files/DESeq2/DE_gene_annotation_info.xls)<br>
-* UniProt and the Canadida Genome Database were used to further identify and determine predicted biological functions provided in the table<br>
-* Predicted functions of the 13 DEG indicate transcriptional upregulation of thiamine and vitamin B6 biosynthesis genes in response to thiamine starvation. Six of the genes upregulated are involved in thiamine biosynthesis while three others (SNZ1, SNO1, FCY24) were involved in the vitamin B6 biosynthesis and import pathways, specifically pyridoxal 5'-phosphate, pyridoxal, pyridoxine and pyridoxamine. In Candida albicans, the pyrimidine ring in thiamine can be synthesized from vitamin B6, specifically in its active cofactor form, pyridoxal 5'-phosphate.
-* THI6 and THI4 appear involved in synthesis of the thiazole component of thiamine while THI20 and TH13 appear to synthesize the pyrimidine component.
-* Two genes have uncharacterized proteins have hypothesized transmembrane transport and amino acid transmembrane transport activity.
-* ERG20 is involved in the process of ergosterol biosynthesis.
-* Another uncharacterized gene encodes a putative spermidine transporter, but has shown promiscuity and an ability to transport thiamine in other Candida species.
-* Additionally, the three most upregulated genes (log2 fold changes 11.5766428 (THI4), 9.30517452 (THI13), 8.17599004(hypothetical thiaminase-2/PQQC domain-containing protein)) are all involved in thiamine biosynthesis and metabolic processes.
+* UniProt and the Canadida Genome Database were used to further identify and determine predicted biological functions provided in the table.<br>
+* Predicted functions of the 13 DEG indicate transcriptional upregulation of thiamine and vitamin B6 biosynthesis genes in response to thiamine starvation.<br>
+* The three most upregulated genes (log2 fold changes 11.5766428 (THI4), 9.30517452 (THI13), 8.17599004(hypothetical thiaminase-2/PQQC domain-containing protein)) are involved in thiamine biosynthesis and metabolic processes.<br>
+* Four of the genes (THI4, THI6, THI13 and THI20) upregulated are directly involved in thiamine biosynthesis.<br>
+* THI6 and THI4 appear involved in synthesis of the thiazole component of thiamine while THI20 and TH13 appear to synthesize the pyrimidine component.<br>
+* Three other genes (SNZ1, SNO1, FCY24) were involved in the vitamin B6 biosynthesis and import pathways, specifically pyridoxal 5'-phosphate, pyridoxal, pyridoxine and pyridoxamine.<br>
+* Two genes have uncharacterized proteins have hypothesized transmembrane transport and amino acid transmembrane transport activity.<br>
+* Another uncharacterized gene encodes a putative spermidine transporter<br>
+* ERG20 is involved in the process of ergosterol biosynthesis.<br>
 <br>
  _
   <br>
   <br>
 
-7. Gene Ontology...
+7. Gene Ontology and Overall Biological Interpretation:<br>
 
-Gene Ontology Results via https://pantherdb.org/ (ID list, Candida albicans, statistical overrepresentation test, GO biological process complete):<br>
-[PantherDB Analysis Results (PDF Format)](Images/Gene_Ontology/PantherGO-RNAseq.pdf)
+* Gene Ontology Results via https://pantherdb.org/ (ID list, Candida albicans, statistical overrepresentation test, GO biological process complete):<br>
+[PANTHER Analysis Results (PDF Format)](Images/Gene_Ontology/PantherGO-RNAseq.pdf)<br>
+
+   Gene ontology analysis performed using PANTHER showed results consistent with the local interpretation. PANTHER indicates that the set of DEGs contains all four C. albicans thiamine biosynthesis genes, five of the six genes involved in thiamine metabolic processes, two of the five genes involved in pyridoxal 5′-phosphate biosynthesis and two of the six genes involved in vitamin B6 metabolism. This supports the local interpretation that the predicted functions of the 13 DEGs indicate transcriptional upregulation of thiamine and vitamin B6 biosynthesis genes in response to thiamine starvation. Because fold changes were calculated with the thiamine-deplete condition normalized to the thiamine-replete condition, positive values represent induction under starvation, so this direction is as expected.
+   In the absence of thiamine, C. albicans upregulates the complete annotated thiamine biosynthetic pathway, covering both the pyrimidine moiety (THI13, THI20) and the thiazole moiety (THI4, THI6). The response also extends to vitamin B6 biosynthesis (SNZ1, SNO1) and transport (FCY24, a thiamine-regulated high-affinity carrier for pyridoxine, pyridoxal and pyridoxamine). This is not incidental co-regulation as in fungi, unlike bacteria, the thiamine pyrimidine (HMP-P) is synthesized from pyridoxal 5′-phosphate and an active-site histidine by the THI5-family enzyme (Lai et al. 2012), of which THI13 is the C. albicans representative. Pyridoxal 5′-phosphate is therefore a direct substrate for thiamine biosynthesis in this organism. Thiamine pyrimidine synthesis thus consumes pyridoxal 5′-phosphate, which accounts for the coordinate induction observed. The cell simultaneously increases HMP-P synthase expression, pyridoxal 5′-phosphate production, and B6 uptake from the environment to supply this step in thiamine biosynthesis. Additionally, SNZ1 and SNO1 family genes are known to be co-regulated with the thiamine regulon in yeast and fungi so their induction likely reflects shared transcriptional control alongside metabolic requirement (Rodríguez-Navarro et al. 2002).
+   Two of the genes encoding uncharacterized proteins (CAALFM_C302870CA and CAALFM_CR09350CA) are also located immediately adjacent to/have systematic names consecutive with CAALFM_C302860WA/THI6 and CAALFM_CR09360WA/FCY24 respectively, which may indicate shared regulatory control. Lastly, two genes which have uncharacterized proteins have hypothesized transmembrane transport and amino acid transmembrane transport activity. Another uncharacterized gene encodes a putative spermidine transporter which have demonstrated promiscuity and an ability to transport thiamine in other Candida species (Donovan et al. 2018). These could be essential in the transport of further necessary compounds for thiamine biosynthesis into the cell.
+   The narrowness of this response supports its interpretation as a targeted metabolic adjustment: only 13 of 6,070 tested genes (0.21%) passed both significance thresholds, and no genes were significantly downregulated. A general stress response would be expected to produce repression of growth-associated genes alongside induction of stress genes, and that pattern is absent here. <br>
+
+<br>
+ _
+  <br>
+  <br>
+
